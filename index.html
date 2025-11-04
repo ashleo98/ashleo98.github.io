@@ -145,6 +145,238 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Ash Leo">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Ash Leo's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/" class="post-title-link" itemprop="url">第1篇-Spring核心概念解析</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2025-10-18 10:06:05" itemprop="dateCreated datePublished" datetime="2025-10-18T10:06:05+08:00">2025-10-18</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2025-11-05 00:27:47" itemprop="dateModified" datetime="2025-11-05T00:27:47+08:00">2025-11-05</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <h3 id="一、前言"><a href="#一、前言" class="headerlink" title="一、前言"></a>一、前言</h3><p>本文解主要讲解Spring框架的核心概念，包括</p>
+<ol>
+<li>BeanDefinition的定义与编程式&#x2F;声明式创建方式</li>
+<li>常用的BeanDefinitionReader和BeanDefinitionScanner的作用</li>
+<li>BeanFactory与ApplicationContext的关系与异同</li>
+<li>类型转换器PropertyEditor、ConversionService</li>
+<li>BeanPostProcessor对Bean生命周期的干预</li>
+<li>FactoryBean自定义创建对象</li>
+<li>Exclude&#x2F;IncludeFilter扫描过滤机制</li>
+<li>Metadata等元数据读取工具类</li>
+</ol>
+<h4 id="1、BeanDefinition"><a href="#1、BeanDefinition" class="headerlink" title="1、BeanDefinition"></a>1、BeanDefinition</h4><p>BeanDefinition接口表示Bean定义可以把它比作<strong>一个“蓝图”</strong>，BeanDefinition中存在很多属性用来描述一个Bean的特点。比如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">- class: Bean的全限定类名，容器据此实例化对象</span><br><span class="line">- scope: Bean的作用域，如单例（singleton）或原型（prototype），决定Bean实例的创建方式和生命周期</span><br><span class="line">- lazyInit: 是否延迟初始化。为true时，Bean在第一次被请求时才创建，而非容器启动时</span><br><span class="line">- dependsOn: 显式指定当前Bean依赖的其他Bean，确保它们先被初始化</span><br><span class="line">- primary: 当存在多个同类型Bean时，标记为首选Bean</span><br><span class="line">- constructorArgumentValues: 用于构造函数注入的参数值</span><br><span class="line">- propertyValues: 用于Setter方法注入的属性值</span><br><span class="line">- initMethodName: Bean初始化完成后调用的方法</span><br><span class="line">- destroyMethodName: Bean销毁前调用的方法</span><br><span class="line">- factoryBeanName: 创建Bean的工厂Bean的名称</span><br><span class="line">- factoryMethodName: 创建Bean的静态工厂方法或实例工厂方法的名称</span><br></pre></td></tr></table></figure>
+
+<p>在Spring中，我们经常会通过以下几种方式来定义Bean：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">1、&lt;bean/&gt;</span><br><span class="line">2、@Bean</span><br><span class="line">3、@Component(@Service,@Controller)</span><br></pre></td></tr></table></figure>
+
+<p>这些可以称之<strong>声明式定义Bean</strong>。</p>
+<p>我们还可以<strong>编程式定义Bean</strong>，那就是直接通过BeanDefinition，比如：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104223746009.png" alt="image-20251104223746009"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104223915429.png" alt="image-20251104223915429"></p>
+<p>​		和声明式事务、编程式事务类似，通过<bean/>，@Bean，@Component等申明式方式所定义的Bean，最终都会被Spring解析为对应的BeanDefinition对象，并放入Spring容器中。</p>
+<h4 id="2、BeanDefinitionReader"><a href="#2、BeanDefinitionReader" class="headerlink" title="2、BeanDefinitionReader"></a>2、BeanDefinitionReader</h4><p>​		介绍几种在Spring源码中所提供的BeanDefinition读取器（BeanDefinitionReader），这些BeanDefinitionReader在使用Spring时用得少，但在Spring源码中用得多，相当于Spring源码的基础设施。</p>
+<h5 id="2-1、AnnotatedBeanDefinitionReader"><a href="#2-1、AnnotatedBeanDefinitionReader" class="headerlink" title="2.1、AnnotatedBeanDefinitionReader"></a>2.1、AnnotatedBeanDefinitionReader</h5><p>可以直接把某个类转换为BeanDefinition，并且会解析该类上的注解，比如</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230606800.png" alt="image-20251104230606800"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230554972.png" alt="image-20251104230554972"></p>
+<p>注意：它能解析的注解是：@Conditional，**@Scope**、@Lazy、@Primary、@DependsOn、@Role、@Description</p>
+<h5 id="2-2、XmlBeanDefinitionReader"><a href="#2-2、XmlBeanDefinitionReader" class="headerlink" title="2.2、XmlBeanDefinitionReader"></a>2.2、XmlBeanDefinitionReader</h5><p>可以解析<bean/>标签</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230929678.png" alt="image-20251104230929678"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230917144.png" alt="image-20251104230917144"></p>
+<h5 id="2-3、ClassPathBeanDefinitionScanner"><a href="#2-3、ClassPathBeanDefinitionScanner" class="headerlink" title="2.3、ClassPathBeanDefinitionScanner"></a>2.3、ClassPathBeanDefinitionScanner</h5><p>​		ClassPathBeanDefinitionScanner是扫描器，但是它的作用和BeanDefinitionReader类似，它可以进行扫描，扫描某个包路径，对扫描到的类进行解析，比如，扫描到的类上如果存在@Component注解，那么就会把这个类解析为一个BeanDefinition，比如：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104231723581.png" alt="image-20251104231723581"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104231705611.png" alt="image-20251104231705611"></p>
+<h5 id="2-4、BeanDefinitionReader和BeanDefinitionScanner的异同"><a href="#2-4、BeanDefinitionReader和BeanDefinitionScanner的异同" class="headerlink" title="2.4、BeanDefinitionReader和BeanDefinitionScanner的异同"></a>2.4、BeanDefinitionReader和BeanDefinitionScanner的异同</h5><ul>
+<li><p>相同点：</p>
+<ol>
+<li>两者都是用来加载Bean定义的，最终都会向Spring容器注册BeanDefinition。</li>
+<li>它们都是Spring IoC容器初始化过程中用于解析配置资源并构建BeanDefinition的工具。</li>
+</ol>
+</li>
+<li><p>不同点:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BeanDefinitionReader</th>
+<th>BeanDefinitionScanner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模式</td>
+<td>显式、声明式</td>
+<td>隐式、自动、基于约定</td>
+</tr>
+<tr>
+<td>输入源</td>
+<td>具体的、单个的配置源（如一个Class对象，一个XML文件）</td>
+<td>基础的包路径（如 com.ashleo）</td>
+</tr>
+<tr>
+<td>解析&#x2F;发现方式</td>
+<td>解析配置文件内容，将其转换为 BeanDefinition</td>
+<td>扫描类路径下的 .class 文件，检测注解</td>
+</tr>
+<tr>
+<td>粒度</td>
+<td>单个 Bean 定义。每个 <bean> 或 @Bean 方法对应一个。</td>
+<td>批量 Bean 定义。一个包下的所有符合条件的类。</td>
+</tr>
+<tr>
+<td>主要应用场景</td>
+<td>1. 传统的 XML 配置</td>
+<td>1. 基于注解的配置（如 @Component, @Service）</td>
+</tr>
+<tr>
+<td></td>
+<td>2. 基于 Java 的 @Configuration 类中的 @Bean 方法（需要显式导入）</td>
+<td>2. @ComponentScan 注解的底层实现</td>
+</tr>
+<tr>
+<td>灵活性</td>
+<td>高。可以精确控制每个 Bean 的所有属性（如属性值、依赖关系）</td>
+<td>相对较低。Bean 的标识（通过注解）和基本行为是统一的，更侧重于“发现”而非“详细配置”</td>
+</tr>
+</tbody></table>
+</li>
+</ul>
+<h3 id="3、BeanFactory与ApplicationContext"><a href="#3、BeanFactory与ApplicationContext" class="headerlink" title="3、BeanFactory与ApplicationContext"></a>3、BeanFactory与ApplicationContext</h3><h4 id="3-1、BeanFactory"><a href="#3-1、BeanFactory" class="headerlink" title="3.1、BeanFactory"></a>3.1、BeanFactory</h4><p>​	BeanFactory表示<strong>Bean工厂</strong>，所以很明显，BeanFactory会负责创建Bean，并且提供获取Bean的API。而ApplicationContext是BeanFactory的一种，在Spring源码中，是这么定义的：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104233142276.png" alt="image-20251104233142276"></p>
+<p>​		首先，在Java中，接口是可以<strong>多继承</strong>的，ApplicationContext继承了ListableBeanFactory和HierarchicalBeanFactory，而ListableBeanFactory和HierarchicalBeanFactory都继承至BeanFactory，所以我们可以认为ApplicationContext继承了BeanFactory，相当于苹果继承水果，宝马继承汽车一样，ApplicationContext也是BeanFactory的一种，拥有BeanFactory支持的所有功能。</p>
+<p>​		不过ApplicationContext比BeanFactory更加强大，ApplicationContext还基础了其他接口，也就表示ApplicationContext还拥有其他功能，比如MessageSource表示国际化，ApplicationEventPublisher表示事件发布，EnvironmentCapable表示获取环境变量，等等，关于ApplicationContext后面再详细讨论。</p>
+<p>​		在Spring的源码实现中，当new一个ApplicationContext时，其底层会new一个BeanFactory出来，当使用ApplicationContext的某些方法时，比如getBean()，底层调用的是BeanFactory的getBean()方法。</p>
+<p>​		在Spring源码中，BeanFactory接口存在一个非常重要的实现类是：<strong>DefaultListableBeanFactory，也是非常核心的。所以，我们可以直接来使用DefaultListableBeanFactory</strong>，而不用使用ApplicationContext的某个实现类，比如：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104233529931.png" alt="image-20251104233529931"></p>
+<p>DefaultListableBeanFactory实现了很多接口，表示它拥有很多功能：</p>
+<p>比较重要的接口和类有</p>
+<ol>
+<li>BeanDefinitionRegistry：可以注册、保存、移除、获取某个BeanDefinition</li>
+<li><strong>BeanFactory</strong>：Bean工厂，可以根据某个bean的名字、或类型、或别名获取某个Bean对象</li>
+<li><strong>SingletonBeanRegistry</strong>：可以直接注册、获取某个<strong>单例</strong>Bean</li>
+<li><strong>ListableBeanFactory</strong>：在BeanFactory的基础上，增加了其他功能，可以获取所有BeanDefinition的beanNames，可以根据某个类型获取对应的beanNames，可以根据某个类型获取{类型：对应的Bean}的映射关系</li>
+<li>HierarchicalBeanFactory：在BeanFactory的基础上，添加了获取父BeanFactory的功能</li>
+<li><strong>ConfigurableBeanFactory</strong>：在HierarchicalBeanFactory和SingletonBeanRegistry的基础上，添加了设置父BeanFactory、类加载器（表示可以指定某个类加载器进行类的加载）、设置Spring EL表达式解析器（表示该BeanFactory可以解析EL表达式）、设置类型转化服务（表示该BeanFactory可以进行类型转化）、可以添加BeanPostProcessor（表示该BeanFactory支持Bean的后置处理器），可以合并BeanDefinition，可以销毁某个Bean等功能</li>
+<li>AutowireCapableBeanFactory：直接继承了BeanFactory，在原有基础上，支持在创建Bean的过程中能对Bean进行自动装配</li>
+<li>ConfigurableListableBeanFactory：继承了ListableBeanFactory、AutowireCapableBeanFactory、ConfigurableBeanFactory</li>
+<li>DefaultListableBeanFactory：继承了AbstractAutowireCapableBeanFactory，实现了ConfigurableListableBeanFactory接口和BeanDefinitionRegistry接口，所以DefaultListableBeanFactory的功能很强大</li>
+</ol>
+<h4 id="3-2、ApplicationContext"><a href="#3-2、ApplicationContext" class="headerlink" title="3.2、ApplicationContext"></a>3.2、ApplicationContext</h4><p>上面有分析到，ApplicationContext是个接口，实际上也是一个BeanFactory，不过比BeanFactory更加强大，比如：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104234522260.png" alt="image-20251104234522260"></p>
+<ol>
+<li>HierarchicalBeanFactory：拥有获取父BeanFactory的功能</li>
+<li>ListableBeanFactory：拥有获取beanNames的功能</li>
+<li>ResourcePatternResolver：资源加载器，可以一次性获取多个资源</li>
+<li>EnvironmentCapable：可以获取运行时环境</li>
+<li>ApplicationEventPublisher：拥有广播事件的功能</li>
+<li>MessageSource：拥有国际化功能</li>
+</ol>
+<p>先来看ApplicationContext比较重要的实现类：AnnotationConfigApplicationContext</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104234834351.png" alt="image-20251104234834351"></p>
+<ol>
+<li>ConfigurableApplicationContext：继承了ApplicationContext接口，增加了，添加事件监听器、添加BeanFactoryPostProcessor、设置Environment，获取ConfigurableListableBeanFactory等功能</li>
+<li>AbstractApplicationContext：实现了ConfigurableApplicationContext接口</li>
+<li>GenericApplicationContext：继承了AbstractApplicationContext，实现了BeanDefinitionRegistry接口，拥有了所有ApplicationContext的功能，并且可以注册BeanDefinition，注意这个类中有一个属性(DefaultListableBeanFactory <strong>beanFactory</strong>)</li>
+<li>AnnotationConfigRegistry：可以单独注册某个为类为BeanDefinition（可以处理该类上的**@Configuration注解<strong>，已经可以处理</strong>@Bean注解**），同时可以扫描</li>
+<li>AnnotationConfigApplicationContext：继承了GenericApplicationContext，实现了AnnotationConfigRegistry接口，拥有了以上所有的功能</li>
+</ol>
+<h3 id="4、类型转换"><a href="#4、类型转换" class="headerlink" title="4、类型转换"></a>4、类型转换</h3><p>​		在Spring源码中，有可能需要把String转成其他类型，所以在Spring源码中提供了一些技术来更方便的做对象的类型转化，关于类型转化的应用场景， 后续看源码的过程中会遇到很多。</p>
+<h4 id="4-1、PropertyEditor"><a href="#4-1、PropertyEditor" class="headerlink" title="4.1、PropertyEditor"></a>4.1、PropertyEditor</h4><p>​		PropertyEditor是JDK中提供的类型转化工具类</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235411738.png" alt="image-20251104235411738"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235353755.png" alt="image-20251104235353755"></p>
+<p>如何向Spring中注册PropertyEditor：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235547901.png" alt="image-20251104235547901"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235823947.png" alt="image-20251104235823947"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235839795.png" alt="image-20251104235839795"></p>
+<h4 id="4-2、ConversionService"><a href="#4-2、ConversionService" class="headerlink" title="4.2、ConversionService"></a>4.2、ConversionService</h4><p>​	ConversionService是Spring中提供的类型转化服务，它比PropertyEditor更灵活更强大</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000234316.png" alt="image-20251105000234316"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000305395.png" alt="image-20251105000305395"></p>
+<h4 id="4-3、TypeConverter"><a href="#4-3、TypeConverter" class="headerlink" title="4.3、TypeConverter"></a>4.3、TypeConverter</h4><p>​	TypeConverter是Spring内部用的，整合了PropertyEditor和ConversionService的功能</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000509307.png" alt="image-20251105000509307"></p>
+<h3 id="5、BeanPostProcess"><a href="#5、BeanPostProcess" class="headerlink" title="5、BeanPostProcess"></a>5、BeanPostProcess</h3><p>​		BeanPostProcess表示Bena的后置处理器，我们可以定义一个或多个BeanPostProcessor，比如通过一下代码定义一个BeanPostProcessor：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001001482.png" alt="image-20251105001001482"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000950736.png" alt="image-20251105000950736"></p>
+<p>​		一个BeanPostProcessor可以在<strong>任意一个Bean</strong>的<strong>初始化之前</strong>以及<strong>初始化之后</strong>去额外的做一些用户自定义的逻辑，当然，我们可以通过判断beanName来进行针对性处理（针对某个Bean，或某部分Bean），也可以通过定义BeanPostProcessor来干涉Spring创建Bean的过程。</p>
+<h3 id="6、FactoryBean"><a href="#6、FactoryBean" class="headerlink" title="6、FactoryBean"></a>6、FactoryBean</h3><p>​		上面提到，我们可以通过BeanPostPorcessor来干涉Spring创建Bean的过程，但是如果我们想一个Bean完完全全由我们来创造，也是可以的，比如通过FactoryBean：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001215545.png" alt="image-20251105001215545"></p>
+<p>​		通过上面这段代码，我们自己创造了一个UserService对象，并且它将成为Bean。但是通过这种方式创造出来的UserService的Bean，<strong>只会经过初始化后</strong>，其他Spring的生命周期步骤是不会经过的，比如依赖注入。</p>
+<p>​		有人可能会想到，通过@Bean也可以自己生成一个对象作为Bean，那么和FactoryBean的区别是什么呢？其实在很多场景下两种方式是可以替换的，但是站在原理层面来说的，区别很明显，@Bean定义的Bean是会经过完整的Bean生命周期的。</p>
+<h3 id="7、ExcludeFilter和IncludeFilter"><a href="#7、ExcludeFilter和IncludeFilter" class="headerlink" title="7、ExcludeFilter和IncludeFilter"></a>7、ExcludeFilter和IncludeFilter</h3><p>​		这两个Filter是Spring扫描过程中用来过滤的。ExcludeFilter表示<strong>排除过滤器</strong>，IncludeFilter表示<strong>包含过滤器</strong>。</p>
+<p>​		比如以下配置，表示扫描com.ashleo这个包下面的所有类，但是排除UserService类，也就是就算它上面有@Component注解也不会成为Bean。</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001543617.png" alt="image-20251105001543617"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001531320.png" alt="image-20251105001531320"></p>
+<p>​	再比如以下配置，就算UserService类上没有@Component注解，它也会被扫描成为一个Bean。</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001657086.png" alt="image-20251105001657086"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001636647.png" alt="image-20251105001636647"></p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001716848.png" alt="image-20251105001716848"></p>
+<p>FilterType分为：</p>
+<ol>
+<li>ANNOTATION：表示是否包含某个注解</li>
+<li>ASSIGNABLE_TYPE：表示是否是某个类</li>
+<li>ASPECTJ：表示否是符合某个Aspectj表达式</li>
+<li>REGEX：表示是否符合某个正则表达式</li>
+<li>CUSTOM：自定义</li>
+</ol>
+<p>​		在Spring的扫描逻辑中，默认会添加一个AnnotationTypeFilter给includeFilters，表示默认情况下Spring扫描过程中会认为类上有@Component注解的就是Bean，同时会尝试添加ManagedBean和Named</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001927625.png" alt="image-20251105001927625"></p>
+<h3 id="8、Metadata"><a href="#8、Metadata" class="headerlink" title="8、Metadata"></a>8、Metadata</h3><p>​		在Spring中需要去解析类的信息，比如类名、类中的方法、类上的注解，这些都可以称之为类的元数据，所以Spring中对类的元数据做了抽象(ClassMetadata、AnnotationMetadata)，并提供了一些工具类(MetadataReader)。</p>
+<p>​		MetadataReader表示类的元数据读取器，默认实现类为SimpleMetadataReader。比如：</p>
+<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105002446621.png" alt="image-20251105002446621"></p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -340,7 +572,7 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">1</span>
+          <span class="site-state-item-count">2</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
