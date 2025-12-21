@@ -27,42 +27,42 @@
 <meta property="og:site_name" content="Ash Leo&#39;s Blog">
 <meta property="og:description" content="一、前言本文解主要讲解Spring框架的核心概念，包括  BeanDefinition的定义与编程式&#x2F;声明式创建方式 常用的BeanDefinitionReader和BeanDefinitionScanner的作用 BeanFactory与ApplicationContext的关系与异同 类型转换器PropertyEditor、ConversionService BeanPostProc">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104223746009.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104223915429.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230606800.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230554972.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230929678.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230917144.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104231723581.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104231705611.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104233142276.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104233529931.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104234522260.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104234834351.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235411738.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235353755.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235547901.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235823947.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235839795.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000234316.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000305395.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000509307.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001001482.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000950736.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001215545.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001543617.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001531320.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001657086.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001636647.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001716848.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001927625.png">
-<meta property="og:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105002446621.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104223746009.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104223915429.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104230606800.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104230554972.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104230929678.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104230917144.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104231723581.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104231705611.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104233142276.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104233529931.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104234522260.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104234834351.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235411738.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235353755.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235547901.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235823947.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235839795.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105000234316.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105000305395.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105000509307.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001001482.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105000950736.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001215545.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001543617.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001531320.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001657086.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001636647.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001716848.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001927625.png">
+<meta property="og:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105002446621.png">
 <meta property="article:published_time" content="2025-10-18T02:06:05.000Z">
 <meta property="article:modified_time" content="2025-11-04T16:27:47.183Z">
 <meta property="article:author" content="Ash Leo">
 <meta property="article:tag" content="SpringFramework Spring源码">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104223746009.png">
+<meta name="twitter:image" content="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104223746009.png">
 
 <link rel="canonical" href="http://example.com/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/">
 
@@ -245,20 +245,20 @@
 
 <p>这些可以称之<strong>声明式定义Bean</strong>。</p>
 <p>我们还可以<strong>编程式定义Bean</strong>，那就是直接通过BeanDefinition，比如：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104223746009.png" alt="image-20251104223746009"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104223915429.png" alt="image-20251104223915429"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104223746009.png" alt="image-20251104223746009"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104223915429.png" alt="image-20251104223915429"></p>
 <p>​		和声明式事务、编程式事务类似，通过<bean/>，@Bean，@Component等申明式方式所定义的Bean，最终都会被Spring解析为对应的BeanDefinition对象，并放入Spring容器中。</p>
 <h4 id="2、BeanDefinitionReader"><a href="#2、BeanDefinitionReader" class="headerlink" title="2、BeanDefinitionReader"></a>2、BeanDefinitionReader</h4><p>​		介绍几种在Spring源码中所提供的BeanDefinition读取器（BeanDefinitionReader），这些BeanDefinitionReader在使用Spring时用得少，但在Spring源码中用得多，相当于Spring源码的基础设施。</p>
 <h5 id="2-1、AnnotatedBeanDefinitionReader"><a href="#2-1、AnnotatedBeanDefinitionReader" class="headerlink" title="2.1、AnnotatedBeanDefinitionReader"></a>2.1、AnnotatedBeanDefinitionReader</h5><p>可以直接把某个类转换为BeanDefinition，并且会解析该类上的注解，比如</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230606800.png" alt="image-20251104230606800"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230554972.png" alt="image-20251104230554972"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104230606800.png" alt="image-20251104230606800"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104230554972.png" alt="image-20251104230554972"></p>
 <p>注意：它能解析的注解是：@Conditional，**@Scope**、@Lazy、@Primary、@DependsOn、@Role、@Description</p>
 <h5 id="2-2、XmlBeanDefinitionReader"><a href="#2-2、XmlBeanDefinitionReader" class="headerlink" title="2.2、XmlBeanDefinitionReader"></a>2.2、XmlBeanDefinitionReader</h5><p>可以解析<bean/>标签</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230929678.png" alt="image-20251104230929678"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104230917144.png" alt="image-20251104230917144"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104230929678.png" alt="image-20251104230929678"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104230917144.png" alt="image-20251104230917144"></p>
 <h5 id="2-3、ClassPathBeanDefinitionScanner"><a href="#2-3、ClassPathBeanDefinitionScanner" class="headerlink" title="2.3、ClassPathBeanDefinitionScanner"></a>2.3、ClassPathBeanDefinitionScanner</h5><p>​		ClassPathBeanDefinitionScanner是扫描器，但是它的作用和BeanDefinitionReader类似，它可以进行扫描，扫描某个包路径，对扫描到的类进行解析，比如，扫描到的类上如果存在@Component注解，那么就会把这个类解析为一个BeanDefinition，比如：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104231723581.png" alt="image-20251104231723581"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104231705611.png" alt="image-20251104231705611"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104231723581.png" alt="image-20251104231723581"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104231705611.png" alt="image-20251104231705611"></p>
 <h5 id="2-4、BeanDefinitionReader和BeanDefinitionScanner的异同"><a href="#2-4、BeanDefinitionReader和BeanDefinitionScanner的异同" class="headerlink" title="2.4、BeanDefinitionReader和BeanDefinitionScanner的异同"></a>2.4、BeanDefinitionReader和BeanDefinitionScanner的异同</h5><ul>
 <li><p>相同点：</p>
 <ol>
@@ -314,12 +314,12 @@
 </li>
 </ul>
 <h3 id="3、BeanFactory与ApplicationContext"><a href="#3、BeanFactory与ApplicationContext" class="headerlink" title="3、BeanFactory与ApplicationContext"></a>3、BeanFactory与ApplicationContext</h3><h4 id="3-1、BeanFactory"><a href="#3-1、BeanFactory" class="headerlink" title="3.1、BeanFactory"></a>3.1、BeanFactory</h4><p>​	BeanFactory表示<strong>Bean工厂</strong>，所以很明显，BeanFactory会负责创建Bean，并且提供获取Bean的API。而ApplicationContext是BeanFactory的一种，在Spring源码中，是这么定义的：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104233142276.png" alt="image-20251104233142276"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104233142276.png" alt="image-20251104233142276"></p>
 <p>​		首先，在Java中，接口是可以<strong>多继承</strong>的，ApplicationContext继承了ListableBeanFactory和HierarchicalBeanFactory，而ListableBeanFactory和HierarchicalBeanFactory都继承至BeanFactory，所以我们可以认为ApplicationContext继承了BeanFactory，相当于苹果继承水果，宝马继承汽车一样，ApplicationContext也是BeanFactory的一种，拥有BeanFactory支持的所有功能。</p>
 <p>​		不过ApplicationContext比BeanFactory更加强大，ApplicationContext还基础了其他接口，也就表示ApplicationContext还拥有其他功能，比如MessageSource表示国际化，ApplicationEventPublisher表示事件发布，EnvironmentCapable表示获取环境变量，等等，关于ApplicationContext后面再详细讨论。</p>
 <p>​		在Spring的源码实现中，当new一个ApplicationContext时，其底层会new一个BeanFactory出来，当使用ApplicationContext的某些方法时，比如getBean()，底层调用的是BeanFactory的getBean()方法。</p>
 <p>​		在Spring源码中，BeanFactory接口存在一个非常重要的实现类是：<strong>DefaultListableBeanFactory，也是非常核心的。所以，我们可以直接来使用DefaultListableBeanFactory</strong>，而不用使用ApplicationContext的某个实现类，比如：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104233529931.png" alt="image-20251104233529931"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104233529931.png" alt="image-20251104233529931"></p>
 <p>DefaultListableBeanFactory实现了很多接口，表示它拥有很多功能：</p>
 <p>比较重要的接口和类有</p>
 <ol>
@@ -334,7 +334,7 @@
 <li>DefaultListableBeanFactory：继承了AbstractAutowireCapableBeanFactory，实现了ConfigurableListableBeanFactory接口和BeanDefinitionRegistry接口，所以DefaultListableBeanFactory的功能很强大</li>
 </ol>
 <h4 id="3-2、ApplicationContext"><a href="#3-2、ApplicationContext" class="headerlink" title="3.2、ApplicationContext"></a>3.2、ApplicationContext</h4><p>上面有分析到，ApplicationContext是个接口，实际上也是一个BeanFactory，不过比BeanFactory更加强大，比如：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104234522260.png" alt="image-20251104234522260"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104234522260.png" alt="image-20251104234522260"></p>
 <ol>
 <li>HierarchicalBeanFactory：拥有获取父BeanFactory的功能</li>
 <li>ListableBeanFactory：拥有获取beanNames的功能</li>
@@ -344,7 +344,7 @@
 <li>MessageSource：拥有国际化功能</li>
 </ol>
 <p>先来看ApplicationContext比较重要的实现类：AnnotationConfigApplicationContext</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104234834351.png" alt="image-20251104234834351"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104234834351.png" alt="image-20251104234834351"></p>
 <ol>
 <li>ConfigurableApplicationContext：继承了ApplicationContext接口，增加了，添加事件监听器、添加BeanFactoryPostProcessor、设置Environment，获取ConfigurableListableBeanFactory等功能</li>
 <li>AbstractApplicationContext：实现了ConfigurableApplicationContext接口</li>
@@ -354,33 +354,33 @@
 </ol>
 <h3 id="4、类型转换"><a href="#4、类型转换" class="headerlink" title="4、类型转换"></a>4、类型转换</h3><p>​		在Spring源码中，有可能需要把String转成其他类型，所以在Spring源码中提供了一些技术来更方便的做对象的类型转化，关于类型转化的应用场景， 后续看源码的过程中会遇到很多。</p>
 <h4 id="4-1、PropertyEditor"><a href="#4-1、PropertyEditor" class="headerlink" title="4.1、PropertyEditor"></a>4.1、PropertyEditor</h4><p>​		PropertyEditor是JDK中提供的类型转化工具类</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235411738.png" alt="image-20251104235411738"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235353755.png" alt="image-20251104235353755"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235411738.png" alt="image-20251104235411738"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235353755.png" alt="image-20251104235353755"></p>
 <p>如何向Spring中注册PropertyEditor：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235547901.png" alt="image-20251104235547901"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235823947.png" alt="image-20251104235823947"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251104235839795.png" alt="image-20251104235839795"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235547901.png" alt="image-20251104235547901"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235823947.png" alt="image-20251104235823947"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251104235839795.png" alt="image-20251104235839795"></p>
 <h4 id="4-2、ConversionService"><a href="#4-2、ConversionService" class="headerlink" title="4.2、ConversionService"></a>4.2、ConversionService</h4><p>​	ConversionService是Spring中提供的类型转化服务，它比PropertyEditor更灵活更强大</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000234316.png" alt="image-20251105000234316"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000305395.png" alt="image-20251105000305395"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105000234316.png" alt="image-20251105000234316"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105000305395.png" alt="image-20251105000305395"></p>
 <h4 id="4-3、TypeConverter"><a href="#4-3、TypeConverter" class="headerlink" title="4.3、TypeConverter"></a>4.3、TypeConverter</h4><p>​	TypeConverter是Spring内部用的，整合了PropertyEditor和ConversionService的功能</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000509307.png" alt="image-20251105000509307"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105000509307.png" alt="image-20251105000509307"></p>
 <h3 id="5、BeanPostProcess"><a href="#5、BeanPostProcess" class="headerlink" title="5、BeanPostProcess"></a>5、BeanPostProcess</h3><p>​		BeanPostProcess表示Bena的后置处理器，我们可以定义一个或多个BeanPostProcessor，比如通过一下代码定义一个BeanPostProcessor：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001001482.png" alt="image-20251105001001482"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105000950736.png" alt="image-20251105000950736"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001001482.png" alt="image-20251105001001482"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105000950736.png" alt="image-20251105000950736"></p>
 <p>​		一个BeanPostProcessor可以在<strong>任意一个Bean</strong>的<strong>初始化之前</strong>以及<strong>初始化之后</strong>去额外的做一些用户自定义的逻辑，当然，我们可以通过判断beanName来进行针对性处理（针对某个Bean，或某部分Bean），也可以通过定义BeanPostProcessor来干涉Spring创建Bean的过程。</p>
 <h3 id="6、FactoryBean"><a href="#6、FactoryBean" class="headerlink" title="6、FactoryBean"></a>6、FactoryBean</h3><p>​		上面提到，我们可以通过BeanPostPorcessor来干涉Spring创建Bean的过程，但是如果我们想一个Bean完完全全由我们来创造，也是可以的，比如通过FactoryBean：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001215545.png" alt="image-20251105001215545"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001215545.png" alt="image-20251105001215545"></p>
 <p>​		通过上面这段代码，我们自己创造了一个UserService对象，并且它将成为Bean。但是通过这种方式创造出来的UserService的Bean，<strong>只会经过初始化后</strong>，其他Spring的生命周期步骤是不会经过的，比如依赖注入。</p>
 <p>​		有人可能会想到，通过@Bean也可以自己生成一个对象作为Bean，那么和FactoryBean的区别是什么呢？其实在很多场景下两种方式是可以替换的，但是站在原理层面来说的，区别很明显，@Bean定义的Bean是会经过完整的Bean生命周期的。</p>
 <h3 id="7、ExcludeFilter和IncludeFilter"><a href="#7、ExcludeFilter和IncludeFilter" class="headerlink" title="7、ExcludeFilter和IncludeFilter"></a>7、ExcludeFilter和IncludeFilter</h3><p>​		这两个Filter是Spring扫描过程中用来过滤的。ExcludeFilter表示<strong>排除过滤器</strong>，IncludeFilter表示<strong>包含过滤器</strong>。</p>
 <p>​		比如以下配置，表示扫描com.ashleo这个包下面的所有类，但是排除UserService类，也就是就算它上面有@Component注解也不会成为Bean。</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001543617.png" alt="image-20251105001543617"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001531320.png" alt="image-20251105001531320"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001543617.png" alt="image-20251105001543617"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001531320.png" alt="image-20251105001531320"></p>
 <p>​	再比如以下配置，就算UserService类上没有@Component注解，它也会被扫描成为一个Bean。</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001657086.png" alt="image-20251105001657086"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001636647.png" alt="image-20251105001636647"></p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001716848.png" alt="image-20251105001716848"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001657086.png" alt="image-20251105001657086"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001636647.png" alt="image-20251105001636647"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001716848.png" alt="image-20251105001716848"></p>
 <p>FilterType分为：</p>
 <ol>
 <li>ANNOTATION：表示是否包含某个注解</li>
@@ -390,10 +390,10 @@
 <li>CUSTOM：自定义</li>
 </ol>
 <p>​		在Spring的扫描逻辑中，默认会添加一个AnnotationTypeFilter给includeFilters，表示默认情况下Spring扫描过程中会认为类上有@Component注解的就是Bean，同时会尝试添加ManagedBean和Named</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105001927625.png" alt="image-20251105001927625"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105001927625.png" alt="image-20251105001927625"></p>
 <h3 id="8、Metadata"><a href="#8、Metadata" class="headerlink" title="8、Metadata"></a>8、Metadata</h3><p>​		在Spring中需要去解析类的信息，比如类名、类中的方法、类上的注解，这些都可以称之为类的元数据，所以Spring中对类的元数据做了抽象(ClassMetadata、AnnotationMetadata)，并提供了一些工具类(MetadataReader)。</p>
 <p>​		MetadataReader表示类的元数据读取器，默认实现类为SimpleMetadataReader。比如：</p>
-<p><img src="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/image-20251105002446621.png" alt="image-20251105002446621"></p>
+<p><img src="/2025/10/18/%E7%AC%AC1%E7%AF%87-Spring%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%A7%A3%E6%9E%90/image-20251105002446621.png" alt="image-20251105002446621"></p>
 
     </div>
 
@@ -415,7 +415,10 @@
     <a href="/2025/10/12/%E7%AC%AC0%E7%AF%87-Spring%E6%BA%90%E7%A0%81%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/" rel="prev" title="第0篇-Spring源码环境搭建">
       <i class="fa fa-chevron-left"></i> 第0篇-Spring源码环境搭建
     </a></div>
-      <div class="post-nav-item"></div>
+      <div class="post-nav-item">
+    <a href="/2025/11/18/%E7%AC%AC2%E7%AF%87-Spring%E4%B9%8BBean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90-%E5%88%9B%E5%BB%BABean/" rel="next" title="第2篇-Spring之Bean生命周期源码解析-创建Bean">
+      第2篇-Spring之Bean生命周期源码解析-创建Bean <i class="fa fa-chevron-right"></i>
+    </a></div>
     </div>
       </footer>
     
@@ -488,7 +491,7 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">2</span>
+          <span class="site-state-item-count">7</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"example.com","root":"/","scheme":"Mist","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="依赖注入底层原理流程图： 12345678910111213141516171819202122232425262728293031323334353637383940414243444546474849505152535455565758596061626364656667686970717273flowchart TD        A[开始依赖注入过程] --&gt; B[扫描所有Bean定">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第4篇-Spring之依赖注入源码解析（上）">
+<meta property="og:url" content="http://example.com/2025/12/07/%E7%AC%AC4%E7%AF%87-Spring%E4%B9%8B%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90%EF%BC%88%E4%B8%8A%EF%BC%89/index.html">
+<meta property="og:site_name" content="Ash Leo&#39;s Blog">
+<meta property="og:description" content="依赖注入底层原理流程图： 12345678910111213141516171819202122232425262728293031323334353637383940414243444546474849505152535455565758596061626364656667686970717273flowchart TD        A[开始依赖注入过程] --&gt; B[扫描所有Bean定">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-12-07T05:07:05.000Z">
+<meta property="article:modified_time" content="2025-12-21T12:55:59.579Z">
+<meta property="article:author" content="Ash Leo">
+<meta property="article:tag" content="SpringFramework Spring源码">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="http://example.com/2025/12/07/%E7%AC%AC4%E7%AF%87-Spring%E4%B9%8B%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90%EF%BC%88%E4%B8%8A%EF%BC%89/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>第4篇-Spring之依赖注入源码解析（上） | Ash Leo's Blog</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">Ash Leo's Blog</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2025/12/07/%E7%AC%AC4%E7%AF%87-Spring%E4%B9%8B%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90%EF%BC%88%E4%B8%8A%EF%BC%89/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Ash Leo">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Ash Leo's Blog">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          第4篇-Spring之依赖注入源码解析（上）
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2025-12-07 13:07:05" itemprop="dateCreated datePublished" datetime="2025-12-07T13:07:05+08:00">2025-12-07</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2025-12-21 20:55:59" itemprop="dateModified" datetime="2025-12-21T20:55:59+08:00">2025-12-21</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>依赖注入底层原理流程图：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">        A[开始依赖注入过程] --&gt; B[扫描所有Bean定义]</span><br><span class="line">        B --&gt; C[识别所有注入点]</span><br><span class="line"></span><br><span class="line">        C --&gt; D&#123;注入点类型判断&#125;</span><br><span class="line">        D --&gt;|属性注入| E[&quot;获取被@Autowired注解的属性&quot;]</span><br><span class="line">        D --&gt;|方法注入| F[&quot;获取被@Autowired注解的方法&quot;]</span><br><span class="line"></span><br><span class="line">        E --&gt; G[收集所有注入点]</span><br><span class="line">        F --&gt; G</span><br><span class="line"></span><br><span class="line">        G --&gt; H[遍历每个注入点]</span><br><span class="line"></span><br><span class="line">        H --&gt; I&#123;判断注入点类型&#125;</span><br><span class="line">        I --&gt;|属性注入| J[获取属性类型作为目标类型]</span><br><span class="line">        I --&gt;|方法注入| K[获取方法参数类型作为目标类型]</span><br><span class="line"></span><br><span class="line">        J --&gt; L[根据类型查找候选Bean]</span><br><span class="line">        K --&gt; L</span><br><span class="line"></span><br><span class="line">        L --&gt; M&#123;找到候选Bean数量&#125;</span><br><span class="line"></span><br><span class="line">        M --&gt;|找到0个Bean| N&#123;注入点是否Required?&#125;</span><br><span class="line">        N --&gt;|&quot;是，required=true&quot;| O[抛出NoSuchBeanDefinitionException]</span><br><span class="line">        N --&gt;|&quot;否，required=false&quot;| P[&quot;跳过此注入点，继续下一个&quot;]</span><br><span class="line"></span><br><span class="line">        M --&gt;|找到1个Bean| Q[直接注入该Bean]</span><br><span class="line"></span><br><span class="line">        M --&gt;|找到多个Bean| R[开始筛选唯一Bean]</span><br><span class="line"></span><br><span class="line">        R --&gt; S[过滤掉非AutowireCandidate的Bean]</span><br><span class="line">        S --&gt; T[&quot;根据@Qualifier注解筛选&quot;]</span><br><span class="line"></span><br><span class="line">        T --&gt; U&#123;筛选后Bean数量&#125;</span><br><span class="line"></span><br><span class="line">        U --&gt;|1个Bean| Q</span><br><span class="line">        U --&gt;|多个Bean| V[&quot;检查@Primary标注的Bean&quot;]</span><br><span class="line"></span><br><span class="line">        V --&gt; W&#123;&quot;存在@Primary标注的Bean?&quot;&#125;</span><br><span class="line">        W --&gt;|&quot;是，仅1个&quot;| X[&quot;注入@Primary标注的Bean&quot;]</span><br><span class="line">        W --&gt;|&quot;否 或 多个&quot;| Y[&quot;按@Order/@Priority优先级筛选&quot;]</span><br><span class="line"></span><br><span class="line">        Y --&gt; Z&#123;筛选后Bean数量&#125;</span><br><span class="line">        Z --&gt;|1个Bean| Q</span><br><span class="line">        Z --&gt;|多个Bean| AA[根据名称进一步筛选]</span><br><span class="line"></span><br><span class="line">        AA --&gt; AB&#123;注入点类型&#125;</span><br><span class="line">        AB --&gt;|属性注入| AC[使用属性名称筛选]</span><br><span class="line">        AB --&gt;|方法注入| AD[使用参数名称筛选]</span><br><span class="line"></span><br><span class="line">        AC --&gt; AE&#123;找到唯一Bean?&#125;</span><br><span class="line">        AD --&gt; AE</span><br><span class="line"></span><br><span class="line">        AE --&gt;|是| Q</span><br><span class="line">        AE --&gt;|否| AF[抛出NoUniqueBeanDefinitionException]</span><br><span class="line"></span><br><span class="line">        O --&gt; AG[依赖注入失败]</span><br><span class="line">        AF --&gt; AG</span><br><span class="line">        Q --&gt; AH[依赖注入成功]</span><br><span class="line"></span><br><span class="line">        AH --&gt; AI&#123;还有下一个注入点?&#125;</span><br><span class="line">        P --&gt; AI</span><br><span class="line">        AG --&gt; AI</span><br><span class="line"></span><br><span class="line">        AI --&gt;|是| H</span><br><span class="line">        AI --&gt;|否| AJ[依赖注入流程结束]</span><br><span class="line"></span><br><span class="line">        style A fill:#e1f5e1</span><br><span class="line">        style AJ fill:#e1f5e1</span><br><span class="line">        style O fill:#ffebee</span><br><span class="line">        style AF fill:#ffebee</span><br><span class="line">        style Q fill:#e8f5e9</span><br><span class="line">        style X fill:#e8f5e9</span><br></pre></td></tr></table></figure>
+
+<h2 id="Spring中到底有几种依赖注入的方式？"><a href="#Spring中到底有几种依赖注入的方式？" class="headerlink" title="Spring中到底有几种依赖注入的方式？"></a>Spring中到底有几种依赖注入的方式？</h2><p>首先分两种：</p>
+<ol>
+<li>手动注入</li>
+<li>自动注入</li>
+</ol>
+<h3 id="手动注入"><a href="#手动注入" class="headerlink" title="手动注入"></a>手动注入</h3><p>在XML中定义Bean时，就是手动注入，因为是<strong>手动给某个属性指定了值</strong>。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&lt;bean name=<span class="string">&quot;userService&quot;</span> class=<span class="string">&quot;com.ashleo.spring.service.UserService&quot;</span>&gt;</span><br><span class="line">	&lt;property name=<span class="string">&quot;orderService&quot;</span> ref=<span class="string">&quot;orderService&quot;</span>/&gt;</span><br><span class="line">&lt;/bean&gt;</span><br></pre></td></tr></table></figure>
+<p>上面这种底层是通过<strong>set方法</strong>进行注入。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&lt;bean name=<span class="string">&quot;userService&quot;</span> class=<span class="string">&quot;com.ashleo.spring.service.UserService&quot;</span>&gt;</span><br><span class="line">	&lt;constructor-arg index=<span class="string">&quot;0&quot;</span> ref=<span class="string">&quot;orderService&quot;</span>/&gt;</span><br><span class="line">&lt;/bean&gt;</span><br></pre></td></tr></table></figure>
+<p>上面这种底层是通过<strong>构造方法</strong>进行注入。</p>
+<p>所以手动注入的底层也就是分为两种：</p>
+<ol>
+<li>set方法注入</li>
+<li>构造方法注入</li>
+</ol>
+<h3 id="自动注入"><a href="#自动注入" class="headerlink" title="自动注入"></a>自动注入</h3><p>自动注入又分为两种：</p>
+<ol>
+<li>XML的autowire自动注入</li>
+<li>@Autowired注解的自动注入</li>
+</ol>
+<h3 id="XML的autowire自动注入"><a href="#XML的autowire自动注入" class="headerlink" title="XML的autowire自动注入"></a>XML的autowire自动注入</h3><p>在XML中，我们可以在定义一个Bean时去指定这个Bean的自动注入模式：</p>
+<ol>
+<li>byType</li>
+<li>byName</li>
+<li>constructor</li>
+<li>default</li>
+<li>no</li>
+</ol>
+<p>比如：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;bean id=<span class="string">&quot;userService&quot;</span> class=<span class="string">&quot;com.ashleo.spring.service.UserService&quot;</span> autowire=<span class="string">&quot;byType&quot;</span>/&gt;</span><br></pre></td></tr></table></figure>
+<p>这么写，表示Spring会自动的给userService中所有的属性自动赋值（<strong>不需要</strong>这个属性上有@Autowired注解，但需要这个属性有对应的<strong>set方法</strong>）。</p>
+<p>在创建Bean的过程中，在填充属性时，Spring会去解析当前类，把<strong>当前类的所有方法</strong>都解析出来，Spring会去解析每个方法得到对应的PropertyDescriptor对象，PropertyDescriptor中有几个属性：</p>
+<ol>
+<li><strong>name：这个name并不是方法的名字，而是拿方法名字经过处理后的名字</strong><ol>
+<li><strong>如果方法名字以“get”开头，比如“getXXX”,那么name&#x3D;XXX</strong></li>
+<li><strong>如果方法名字以“is”开头，比如“isXXX”,那么name&#x3D;XXX</strong></li>
+<li><strong>如果方法名字以“set”开头，比如“setXXX”,那么name&#x3D;XXX</strong></li>
+</ol>
+</li>
+<li><strong>readMethodRef：表示get方法的Method对象的引用</strong></li>
+<li><strong>readMethodName：表示get方法的名字</strong></li>
+<li><strong>writeMethodRef：表示set方法的Method对象的引用</strong></li>
+<li><strong>writeMethodName：表示set方法的名字</strong></li>
+<li><strong>propertyTypeRef：如果有get方法那么对应的就是返回值的类型，如果是set方法那么对应的就是set方法中唯一参数的类型</strong></li>
+</ol>
+<p><strong>get方法的定义是：</strong> 方法参数个数为0个，并且 （方法名字以”get”开头 或者 方法名字以”is”开头并且方法的返回类型为boolean）</p>
+<p><strong>set方法的定义是：</strong>方法参数个数为1个，并且 （方法名字以”set”开头并且方法返回类型为void）</p>
+<p>所以，Spring在通过byName的自动填充属性时流程是：</p>
+<ol>
+<li>找到所有set方法所对应的XXX部分的名字</li>
+<li>根据XXX部分的名字去获取bean</li>
+</ol>
+<p>Spring在通过byType的自动填充属性时流程是：</p>
+<ol>
+<li>获取到set方法中的唯一参数的参数类型，并且根据该类型去容器中获取bean</li>
+<li>如果找到多个，会报错。</li>
+</ol>
+<p>​		以上，分析了autowire的byType和byName情况，那么接下来分析constructor，constructor表示通过构造方法注入，其实这种情况就比较简单了，没有byType和byName那么复杂。</p>
+<p>​		如果是constructor，就可以不写set方法了，当某个bean是通过构造方法来注入时，spring利用构造方法的参数信息从Spring容器中去找bean，找到bean之后作为参数传给构造方法，从而实例化得到一个bean对象，并完成属性赋值（属性赋值的代码得程序员来写）。</p>
+<p>​		这里先不考虑一个类有多个构造方法的情况，后面单独讲<strong>推断构造方法</strong>。这里只考虑只有一个有参构造方法。</p>
+<p>​		其实构造方法注入相当于byType+byName，普通的byType是根据set方法中的参数类型去找bean，找到多个会报错，而constructor就是通过构造方法中的参数类型去找bean，如果找到多个会根据参数名确定。</p>
+<p>另外两个：</p>
+<ol>
+<li>no，表示关闭autowire</li>
+<li>default，表示默认值，我们一直演示的某个bean的autowire，而也可以直接在<beans>标签中设置autowire，如果设置了，那么<bean>标签中设置的autowire如果为default，那么则会用<beans>标签中设置的autowire。</li>
+</ol>
+<p>​		可以发现XML中的自动注入是挺强大的，那么问题来了，<strong>为什么我们平时都是用的@Autowired注解呢？而没有用上文说的这种自动注入方式呢？</strong></p>
+<p>​		@Autowired注解相当于XML中的autowire属性的<strong>注解方式的替代</strong>。这是在官网上有提到的。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Essentially, the <span class="meta">@Autowired</span> annotation provides the same capabilities as described in Autowiring Collaborators but with more fine-grained control and wider applicability</span><br></pre></td></tr></table></figure>
+
+<p>翻译一下：<br>        从本质上讲，@Autowired注解提供了与autowire相同的功能，但是拥有更细粒度的控制和更广泛的适用性。</p>
+<p>​		注意：<strong>更细粒度的控制</strong>。</p>
+<p>​		XML中的autowire控制的是整个bean的所有属性，而@Autowired注解是直接写在某个属性、某个set方法、某个构造方法上的。</p>
+<p>再举个例子，如果一个类有多个构造方法，那么如果用XML的autowire&#x3D;constructor，你无法控制到底用哪个构造方法，而你可以用@Autowired注解来直接指定你想用哪个构造方法。</p>
+<p>​		同时，用@Autowired注解，还可以控制，哪些属性想被自动注入，哪些属性不想，这也是细粒度的控制。</p>
+<p>​		但是@Autowired无法区分byType和byName，@Autowired是先byType，如果找到多个则byName。</p>
+<p>那么XML的自动注入底层其实也就是:</p>
+<ol>
+<li>set方法注入</li>
+<li>构造方法注入</li>
+</ol>
+<h3 id="Autowired注解的自动注入"><a href="#Autowired注解的自动注入" class="headerlink" title="@Autowired注解的自动注入"></a>@Autowired注解的自动注入</h3><p>​		上文说了@Autowired注解，是byType和byName的结合。</p>
+<p>@Autowired注解可以写在：</p>
+<ol>
+<li>属性上：先根据<strong>属性类型</strong>去找Bean，如果找到多个再根据<strong>属性名</strong>确定一个</li>
+<li>构造方法上：先根据方法<strong>参数类型</strong>去找Bean，如果找到多个再根据<strong>参数名</strong>确定一个</li>
+<li>set方法上：先根据方法<strong>参数类型</strong>去找Bean，如果找到多个再根据<strong>参数名</strong>确定一个</li>
+</ol>
+<p>而这种底层到了：</p>
+<ol>
+<li>属性注入</li>
+<li>set方法注入</li>
+<li>构造方法注入</li>
+</ol>
+<h2 id="寻找注入点"><a href="#寻找注入点" class="headerlink" title="寻找注入点"></a>寻找注入点</h2><p>​		在创建一个Bean的过程中，Spring会利用AutowiredAnnotationBeanPostProcessor的**postProcessMergedBeanDefinition()**找出注入点并缓存，找注入点的流程为：</p>
+<ol>
+<li>遍历当前类的所有的属性字段Field</li>
+<li>查看字段上是否存在@Autowired、@Value、@Inject中的其中任意一个，存在则认为该字段是一个注入点</li>
+<li>如果字段是static的，则不进行注入</li>
+<li>获取@Autowired中的required属性的值</li>
+<li>将字段信息构造成一个<strong>AutowiredFieldElement对象</strong>，作为一个<strong>注入点对象</strong>添加到currElements集合中。</li>
+<li>遍历当前类的所有方法Method</li>
+<li>判断当前Method是否是<strong>桥接方法</strong>，如果是找到原方法</li>
+<li>查看方法上是否存在@Autowired、@Value、@Inject中的其中任意一个，存在则认为该方法是一个注入点</li>
+<li>如果方法是static的，则不进行注入</li>
+<li>获取@Autowired中的required属性的值</li>
+<li>将方法信息构造成一个<strong>AutowiredMethodElement对象</strong>，作为一个<strong>注入点对象</strong>添加到currElements集合中。</li>
+<li>遍历完当前类的字段和方法后，将<strong>遍历父类</strong>的，直到没有父类。</li>
+<li>最后将currElements集合封装成一个InjectionMetadata对象，作为当前Bean对于的注入点集合对象，并缓存。</li>
+</ol>
+<h3 id="static的字段或方法为什么不支持"><a href="#static的字段或方法为什么不支持" class="headerlink" title="static的字段或方法为什么不支持"></a>static的字段或方法为什么不支持</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="meta">@Scope(&quot;prototype&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">OrderService</span> &#123;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="meta">@Scope(&quot;prototype&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span>  &#123;</span><br><span class="line"></span><br><span class="line">	<span class="meta">@Autowired</span></span><br><span class="line">	<span class="keyword">private</span> <span class="keyword">static</span> OrderService orderService;</span><br><span class="line"></span><br><span class="line">	<span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">test</span><span class="params">()</span> &#123;</span><br><span class="line">		System.out.println(<span class="string">&quot;test123&quot;</span>);</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>看上面代码，UserService和OrderService都是原型Bean，假设Spring支持static字段进行自动注入，那么现在调用两次</p>
+<ol>
+<li>UserService userService1 &#x3D; context.getBean(“userService”)</li>
+<li>UserService userService2 &#x3D; context.getBean(“userService”)</li>
+</ol>
+<p>问此时，userService1的orderService值是什么？还是它自己注入的值吗？</p>
+<p>答案：不是，一旦userService2 创建好了之后，static orderService字段的值就发生了修改了，从而出现bug。</p>
+<h3 id="桥接方法"><a href="#桥接方法" class="headerlink" title="桥接方法"></a>桥接方法</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">UserInterface</span>&lt;T&gt; &#123;</span><br><span class="line">	<span class="keyword">void</span> <span class="title function_">setOrderService</span><span class="params">(T t)</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span> <span class="keyword">implements</span> <span class="title class_">UserInterface</span>&lt;OrderService&gt; &#123;</span><br><span class="line"></span><br><span class="line">	<span class="keyword">private</span> OrderService orderService;</span><br><span class="line"></span><br><span class="line">	<span class="meta">@Override</span></span><br><span class="line">	<span class="meta">@Autowired</span></span><br><span class="line">	<span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">setOrderService</span><span class="params">(OrderService orderService)</span> &#123;</span><br><span class="line">		<span class="built_in">this</span>.orderService = orderService;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	<span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">test</span><span class="params">()</span> &#123;</span><br><span class="line">		System.out.println(<span class="string">&quot;test123&quot;</span>);</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<p>UserService对应的字节码为：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// class version 52.0 (52)</span></span><br><span class="line">        <span class="comment">// access flags 0x21</span></span><br><span class="line">        <span class="comment">// signature Ljava/lang/Object;Lcom/ashleo/spring/service/UserInterface&lt;Lcom/ashleo/spring/service/OrderService;&gt;;</span></span><br><span class="line">        <span class="comment">// declaration: com/ashleo/spring/service/UserService implements com.zhouyu.service.UserInterface&lt;com.zhouyu.service.OrderService&gt;</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">com</span>/ashleo/spring/service/UserService <span class="keyword">implements</span> <span class="title class_">com</span>/ashleo/spring/service/UserInterface &#123;</span><br><span class="line"></span><br><span class="line"><span class="comment">// compiled from: UserService.java</span></span><br><span class="line"></span><br><span class="line"><span class="meta">@Lorg</span>/springframework/stereotype/Component;()</span><br><span class="line"></span><br><span class="line"><span class="comment">// access flags 0x2</span></span><br><span class="line"><span class="keyword">private</span> Lcom/ashleo/spring/service/OrderService; orderService</span><br><span class="line"></span><br><span class="line"><span class="comment">// access flags 0x1</span></span><br><span class="line"><span class="keyword">public</span> &lt;init&gt;()V</span><br><span class="line">    L0</span><br><span class="line">    LINENUMBER <span class="number">12</span> L0</span><br><span class="line">    ALOAD <span class="number">0</span></span><br><span class="line">    INVOKESPECIAL java/lang/Object.&lt;init&gt; ()V</span><br><span class="line">        RETURN</span><br><span class="line">        L1</span><br><span class="line">        LOCALVARIABLE <span class="built_in">this</span> Lcom/ashleo/spring/service/UserService; L0 L1 <span class="number">0</span></span><br><span class="line">        MAXSTACK = <span class="number">1</span></span><br><span class="line">        MAXLOCALS = <span class="number">1</span></span><br><span class="line"></span><br><span class="line">        <span class="comment">// access flags 0x1</span></span><br><span class="line">        <span class="keyword">public</span> <span class="title function_">setOrderService</span><span class="params">(Lcom/ashleo/spring/service/OrderService;)</span>V</span><br><span class="line">        <span class="meta">@Lorg</span>/springframework/beans/factory/annotation/Autowired;()</span><br><span class="line">        L0</span><br><span class="line">        LINENUMBER <span class="number">19</span> L0E</span><br><span class="line">        ALOAD <span class="number">0</span></span><br><span class="line">        ALOAD <span class="number">1</span></span><br><span class="line">        PUTFIELD com/ashleo/spring/service/UserService.orderService : Lcom/ashleo/spring/service/OrderService;</span><br><span class="line">        L1</span><br><span class="line">        LINENUMBER <span class="number">20</span> L1</span><br><span class="line">        RETURN</span><br><span class="line">        L2</span><br><span class="line">        LOCALVARIABLE <span class="built_in">this</span> Lcom/ashleo/spring/service/UserService; L0 L2 <span class="number">0</span></span><br><span class="line">        LOCALVARIABLE orderService Lcom/ashleo/spring/service/OrderService; L0 L2 <span class="number">1</span></span><br><span class="line">        MAXSTACK = <span class="number">2</span></span><br><span class="line">        MAXLOCALS = <span class="number">2</span></span><br><span class="line"></span><br><span class="line">        <span class="comment">// access flags 0x1</span></span><br><span class="line">        <span class="keyword">public</span> <span class="title function_">test</span><span class="params">()</span>V</span><br><span class="line">        L0</span><br><span class="line">        LINENUMBER <span class="number">23</span> L0</span><br><span class="line">        GETSTATIC java/lang/System.out : Ljava/io/PrintStream;</span><br><span class="line">        LDC <span class="string">&quot;test123&quot;</span></span><br><span class="line">        INVOKEVIRTUAL java/io/PrintStream.println (Ljava/lang/String;)V</span><br><span class="line">        L1</span><br><span class="line">        LINENUMBER <span class="number">24</span> L1</span><br><span class="line">        RETURN</span><br><span class="line">        L2</span><br><span class="line">        LOCALVARIABLE <span class="built_in">this</span> Lcom/ashleo/spring/service/UserService; L0 L2 <span class="number">0</span></span><br><span class="line">        MAXSTACK = <span class="number">2</span></span><br><span class="line">        MAXLOCALS = <span class="number">1</span></span><br><span class="line"></span><br><span class="line">        <span class="comment">// access flags 0x1041</span></span><br><span class="line">        <span class="keyword">public</span> synthetic bridge <span class="title function_">setOrderService</span><span class="params">(Ljava/lang/Object;)</span>V</span><br><span class="line">        <span class="meta">@Lorg</span>/springframework/beans/factory/annotation/Autowired;()</span><br><span class="line">        L0</span><br><span class="line">        LINENUMBER <span class="number">11</span> L0</span><br><span class="line">        ALOAD <span class="number">0</span></span><br><span class="line">        ALOAD <span class="number">1</span></span><br><span class="line">        CHECKCAST com/ashleo/spring/service/OrderService</span><br><span class="line">        INVOKEVIRTUAL com/ashleo/spring/service/UserService.setOrderService (Lcom/ashleo/spring/service/OrderService;)V</span><br><span class="line">        RETURN</span><br><span class="line">        L1</span><br><span class="line">        LOCALVARIABLE <span class="built_in">this</span> Lcom/ashleo/spring/service/UserService; L0 L1 <span class="number">0</span></span><br><span class="line">        MAXSTACK = <span class="number">2</span></span><br><span class="line">        MAXLOCALS = <span class="number">2</span></span><br><span class="line">        &#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+<p>可以看到在UserSerivce的字节码中有两个setOrderService方法：</p>
+<ol>
+<li>public setOrderService(Lcom&#x2F;zhouyu&#x2F;service&#x2F;OrderService;)V</li>
+<li>public synthetic bridge setOrderService(Ljava&#x2F;lang&#x2F;Object;)V</li>
+</ol>
+<p>并且都是存在@Autowired注解的。<br>​</p>
+<p>所以在Spring中需要处理这种情况，当遍历到桥接方法时，得找到原方法。</p>
+<h2 id="注入点进行注入"><a href="#注入点进行注入" class="headerlink" title="注入点进行注入"></a>注入点进行注入</h2><p>Spring在AutowiredAnnotationBeanPostProcessor的**postProcessProperties()**方法中，会遍历所找到的注入点依次进行注入。<br>​</p>
+<h3 id="字段注入"><a href="#字段注入" class="headerlink" title="字段注入"></a>字段注入</h3><ol>
+<li>遍历所有的<strong>AutowiredFieldElement对象。</strong></li>
+<li>将对应的字段封装为<strong>DependencyDescriptor对象</strong>。</li>
+<li>调用BeanFactory的resolveDependency()方法，传入<strong>DependencyDescriptor对象</strong>，进行依赖查找，找到当前字段所匹配的Bean对象。</li>
+<li>将<strong>DependencyDescriptor对象</strong>和所找到的<strong>结果对象beanName</strong>封装成一个<strong>ShortcutDependencyDescriptor对象</strong>作为缓存，比如如果当前Bean是原型Bean，那么下次再来创建该Bean时，就可以直接拿缓存的结果对象beanName去BeanFactory中去那bean对象了，不用再次进行查找了</li>
+<li>利用反射将结果对象赋值给字段。</li>
+</ol>
+<h3 id="Set方法注入"><a href="#Set方法注入" class="headerlink" title="Set方法注入"></a>Set方法注入</h3><ol>
+<li>遍历所有的<strong>AutowiredMethodElement对象</strong></li>
+<li>遍历将对应的方法的参数，将每个参数封装成<strong>MethodParameter对象</strong></li>
+<li>将<strong>MethodParameter对象</strong>封装为<strong>DependencyDescriptor对象</strong></li>
+<li>调用BeanFactory的resolveDependency()方法，传入<strong>DependencyDescriptor对象</strong>，进行依赖查找，找到当前方法参数所匹配的Bean对象。</li>
+<li>将<strong>DependencyDescriptor对象</strong>和所找到的<strong>结果对象beanName</strong>封装成一个<strong>ShortcutDependencyDescriptor对象</strong>作为缓存，比如如果当前Bean是原型Bean，那么下次再来创建该Bean时，就可以直接拿缓存的结果对象beanName去BeanFactory中去那bean对象了，不用再次进行查找了</li>
+<li>利用反射将找到的所有结果对象传给当前方法，并执行。</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/SpringFramework-Spring%E6%BA%90%E7%A0%81/" rel="tag"># SpringFramework Spring源码</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2025/12/01/%E7%AC%AC3%E7%AF%87-Spring%E4%B9%8BBean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90-%E9%94%80%E6%AF%81Bean/" rel="prev" title="第3篇-Spring之Bean生命周期源码解析-销毁Bean">
+      <i class="fa fa-chevron-left"></i> 第3篇-Spring之Bean生命周期源码解析-销毁Bean
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/2025/12/14/%E7%AC%AC5%E7%AF%87-Spring%E4%B9%8B%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90%EF%BC%88%E4%B8%8B%EF%BC%89/" rel="next" title="第5篇-Spring之依赖注入源码解析（下）">
+      第5篇-Spring之依赖注入源码解析（下） <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Spring%E4%B8%AD%E5%88%B0%E5%BA%95%E6%9C%89%E5%87%A0%E7%A7%8D%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%9F"><span class="nav-number">1.</span> <span class="nav-text">Spring中到底有几种依赖注入的方式？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%89%8B%E5%8A%A8%E6%B3%A8%E5%85%A5"><span class="nav-number">1.1.</span> <span class="nav-text">手动注入</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%85%A5"><span class="nav-number">1.2.</span> <span class="nav-text">自动注入</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#XML%E7%9A%84autowire%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%85%A5"><span class="nav-number">1.3.</span> <span class="nav-text">XML的autowire自动注入</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Autowired%E6%B3%A8%E8%A7%A3%E7%9A%84%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%85%A5"><span class="nav-number">1.4.</span> <span class="nav-text">@Autowired注解的自动注入</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%BB%E6%89%BE%E6%B3%A8%E5%85%A5%E7%82%B9"><span class="nav-number">2.</span> <span class="nav-text">寻找注入点</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#static%E7%9A%84%E5%AD%97%E6%AE%B5%E6%88%96%E6%96%B9%E6%B3%95%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E6%94%AF%E6%8C%81"><span class="nav-number">2.1.</span> <span class="nav-text">static的字段或方法为什么不支持</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%A5%E6%8E%A5%E6%96%B9%E6%B3%95"><span class="nav-number">2.2.</span> <span class="nav-text">桥接方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B3%A8%E5%85%A5%E7%82%B9%E8%BF%9B%E8%A1%8C%E6%B3%A8%E5%85%A5"><span class="nav-number">3.</span> <span class="nav-text">注入点进行注入</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AD%97%E6%AE%B5%E6%B3%A8%E5%85%A5"><span class="nav-number">3.1.</span> <span class="nav-text">字段注入</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Set%E6%96%B9%E6%B3%95%E6%B3%A8%E5%85%A5"><span class="nav-number">3.2.</span> <span class="nav-text">Set方法注入</span></a></li></ol></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Ash Leo</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">7</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2025</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Ash Leo</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://mist.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Mist</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
